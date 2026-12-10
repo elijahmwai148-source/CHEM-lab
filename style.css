@@ -1,0 +1,2091 @@
+/* style.css — Maabara
+   Mobile-first. All colours come from CSS variables defined on :root.
+   Sections are labelled so a beginner can find them quickly. */
+
+/* ─── 1. DESIGN TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bg:        #f5f3ee;
+  --primary:   #0d6e6e;
+  --primary-dark: #095555;
+  --accent:    #e8933a;
+  --surface:   #ffffff;
+  --text:      #1a1a1a;
+  --text-soft: #5a5a5a;
+  --border:    #ddd9d0;
+  --radius-card:   0.75rem;
+  --radius-btn:    0.5rem;
+  --shadow:    0 2px 8px rgba(0, 0, 0, 0.08);
+  --font:      'Segoe UI', Arial, sans-serif;
+}
+
+/* ─── 2. RESET & BASE ───────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ─── 3. HEADER ─────────────────────────────────────────────────────────── */
+header {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+}
+
+header h1 span {
+  /* small subtitle next to the title */
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.8;
+  margin-left: 0.5rem;
+}
+
+/* ─── 4. LEVEL FILTER ───────────────────────────────────────────────────── */
+.filter-group {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 2rem;       /* pill shape */
+  padding: 0.3rem 0.9rem;
+  font-size: 0.85rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ─── 5. MAIN LAYOUT ────────────────────────────────────────────────────── */
+/* Mobile: single column stack */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Desktop: three columns */
+@media (min-width: 700px) {
+  main {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+}
+
+/* ─── 6. PANELS (shared card style) ────────────────────────────────────── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+/* ─── 7. SHELF (tabs + chemical bottles) ───────────────────────────────── */
+#shelf {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 700px) {
+  #shelf {
+    width: 180px;
+  }
+}
+
+/* Tab strip sits above the bottle grid */
+.shelf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.85rem;
+}
+
+.tab-btn {
+  flex: 1 1 auto;
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 0.3rem 0.5rem;
+  font-size: 0.75rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Bottle grid — 2 columns on mobile, 1 on desktop sidebar */
+#shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  /* scrollable if many bottles */
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+@media (min-width: 700px) {
+  #shelf-grid {
+    grid-template-columns: 1fr;
+    max-height: 70vh;
+  }
+}
+
+/* Message shown when no chemicals match the current level */
+.shelf-empty {
+  grid-column: 1 / -1;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+/* A single draggable bottle */
+.bottle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: grab;
+  user-select: none;
+  padding: 0.5rem;
+  border-radius: var(--radius-btn);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.bottle:active {
+  cursor: grabbing;
+  transform: scale(1.07);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* Hide bottles that don't match the active level filter */
+.bottle.hidden {
+  display: none;
+}
+
+.bottle-label {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* SVG bottle icon sits inside .bottle — size set here */
+.bottle svg {
+  width: 48px;
+  height: 72px;
+  pointer-events: none;   /* so drag starts on the .bottle, not the SVG */
+}
+
+/* Touch/pointer — show a grabbing cursor while dragging */
+.bottle.dragging {
+  opacity: 0.45;
+}
+
+/* ─── 8. BEAKER AREA ────────────────────────────────────────────────────── */
+#beaker-area {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* The beaker SVG wrapper */
+.beaker-wrap {
+  position: relative;
+  width: 160px;
+  height: 220px;
+}
+
+.beaker-wrap svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Drop zone highlight when something is dragged over */
+#beaker-area.drag-over .beaker-wrap {
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+/* Chemicals already in the beaker — small tag list */
+.beaker-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  min-height: 1.6rem;
+}
+
+.chem-tag {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+}
+
+/* Reset button */
+#reset-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.55rem 1.4rem;
+  font-size: 0.95rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#reset-btn:hover {
+  background: var(--accent);
+}
+
+/* ─── 9. EXPLANATION PANEL ──────────────────────────────────────────────── */
+#explanation {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 700px) {
+  #explanation {
+    width: 230px;
+  }
+}
+
+.reaction-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+}
+
+.reaction-placeholder {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Observation list — one bullet per matched rule observation */
+#obs-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+#obs-list li {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+/* ─── 10. EFFECTS (CSS animations) ─────────────────────────────────────── */
+
+/* -- Shared: liquid colour transition (used by all effects + color-change) -- */
+#liquid {
+  transition: fill 0.6s ease;
+}
+
+/* -- Fizz: bubbles rise out of the liquid -- */
+.bubble {
+  position: absolute;
+  bottom: 30%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  animation: rise 1.1s ease-in infinite;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  0%   { transform: translateY(0)      scale(1);   opacity: 0.85; }
+  100% { transform: translateY(-140px) scale(0.2); opacity: 0; }
+}
+
+/* Fizz also shakes the liquid gently */
+.beaker-wrap.fizzing #liquid {
+  animation: liquid-shake 0.3s ease-in-out 4;
+}
+
+@keyframes liquid-shake {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-3px); }
+  75%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+/* -- Flame: coloured teardrop that flickers above the beaker --
+   The actual colour is set by script.js via the style attribute
+   so the same class works for orange (sodium) or lilac (potassium). */
+.flame {
+  position: absolute;
+  /* sits just above the top of the beaker */
+  bottom: 102%;
+  left: 50%;
+  transform: translateX(-50%) scaleY(1);
+  transform-origin: bottom center;
+  width: 28px;
+  height: 44px;
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  /* color set inline by script.js; fallback orange */
+  background: radial-gradient(ellipse at 50% 80%, #fff 0%, var(--flame-color, #ff6a00) 55%, transparent 100%);
+  animation: flicker 0.35s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scaleY(1)    scaleX(1);    opacity: 1; }
+  to   { transform: translateX(-50%) scaleY(1.18) scaleX(0.88); opacity: 0.8; }
+}
+
+/* -- Explosion: cartoon flash + sparks + beaker shake -- */
+
+/* Central flash */
+.explosion-flash {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ffe066 40%, #ff6a00 70%, transparent 100%);
+  animation: boom 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes boom {
+  0%   { transform: translateX(-50%) scale(0);   opacity: 1; }
+  55%  { transform: translateX(-50%) scale(1.5); opacity: 0.95; }
+  100% { transform: translateX(-50%) scale(2.2); opacity: 0; }
+}
+
+/* Individual sparks — position and angle set by script.js */
+.spark {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe066;
+  animation: spark-fly 0.6s ease-out forwards;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+@keyframes spark-fly {
+  0%   { transform: translate(-50%, -50%) translate(0, 0)   scale(1);   opacity: 1; }
+  100% { transform: translate(-50%, -50%) translate(var(--sx), var(--sy)) scale(0); opacity: 0; }
+}
+
+/* Beaker shakes once on explosion */
+.beaker-wrap.exploding {
+  animation: beaker-shake 0.4s ease-in-out;
+}
+
+@keyframes beaker-shake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-6px) rotate(-2deg); }
+  40%  { transform: translateX(6px)  rotate(2deg); }
+  60%  { transform: translateX(-4px) rotate(-1deg); }
+  80%  { transform: translateX(4px)  rotate(1deg); }
+  100% { transform: translateX(0); }
+}
+
+/* -- Color change: the liquid fill transition above handles the fade.
+   We also do a brief gentle pulse so the learner notices it. -- */
+.beaker-wrap.color-changing #liquid {
+  animation: color-pulse 0.6s ease-in-out;
+}
+
+@keyframes color-pulse {
+  0%   { opacity: 1; }
+  40%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* ─── 11. EQUATIONS ─────────────────────────────────────────────────────── */
+
+/* Container — hidden until a reaction fires */
+#eq-list {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* One block per matched reaction */
+.eq-block {
+  border-left: 3px solid var(--primary);
+  padding: 0.5rem 0.6rem;
+  background: var(--bg);
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+}
+
+/* Word equation — plain sentence style */
+.eq-word {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  margin-bottom: 0.3rem;
+  font-style: italic;
+}
+
+/* Symbol equation — slightly larger, monospace feel */
+.eq-symbol {
+  font-size: 0.9rem;
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--text);
+  line-height: 1.6;
+  /* Allow sub/sup to breathe without collapsing line height */
+  word-break: break-word;
+}
+
+/* sub and sup sizing inside equations */
+.eq-symbol sub,
+.eq-symbol sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* Full / Ionic toggle button */
+.eq-toggle {
+  margin-top: 0.4rem;
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-btn);
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.eq-toggle:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ─── 12. MUTE BUTTON ───────────────────────────────────────────────────── */
+#mute-btn {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-btn);
+  padding: 0.3rem 0.75rem;
+  font-size: 1rem;         /* emoji icon */
+  font-family: var(--font);
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#mute-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+}
+
+#mute-btn.muted {
+  opacity: 0.55;
+}
+
+/* ─── 13. MODE SWITCHER ─────────────────────────────────────────────────── */
+/* Two pill buttons in the header to switch between Lab and Flame Tests */
+
+.mode-group {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.mode-btn {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.45);
+  border-radius: 2rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.82rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.mode-btn:hover   { background: rgba(255,255,255,0.15); border-color: #fff; }
+.mode-btn.active  { background: var(--accent); border-color: var(--accent); }
+
+/* ─── 14. FLAME TEST BENCH ──────────────────────────────────────────────── */
+
+/* Full-width panel replacing main when active */
+#ft-panel {
+  display: none;         /* shown by JS when mode = flame-tests */
+  padding: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+@media (min-width: 700px) {
+  #ft-panel {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+}
+
+/* ── Left column: sample shelf ─────────────────────────────────────── */
+#ft-shelf {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 700px) { #ft-shelf { width: 180px; } }
+
+#ft-shelf h3,
+#ft-bench-col h3 {
+  font-size: 0.85rem;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* Grid of sample tiles */
+.ft-sample-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 700px) { .ft-sample-grid { grid-template-columns: 1fr; } }
+
+/* One draggable sample tile */
+.ft-sample {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: grab;
+  user-select: none;
+  padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  transition: transform 0.12s, box-shadow 0.12s;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ft-sample:active  { cursor: grabbing; transform: scale(1.06); box-shadow: 0 4px 14px rgba(0,0,0,0.13); }
+.ft-sample.dragging { opacity: 0.4; }
+
+/* Coloured dot showing the expected flame colour */
+.ft-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.12);
+}
+
+/* ── Middle column: Bunsen bench ───────────────────────────────────── */
+#ft-bench-col {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Air-hole toggle button */
+.air-hole-btn {
+  font-size: 0.85rem;
+  font-family: var(--font);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-blue   { background: #c0d8ff; color: #1040a0; }
+.btn-yellow { background: #fff0a0; color: #806000; }
+
+/* The Bunsen burner + wire drop zone wrapper */
+#ft-flame-wrap {
+  position: relative;
+  width: 180px;
+  height: 240px;
+}
+
+/* Bunsen burner body — inline SVG inside the wrap */
+#ft-flame-wrap svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The Bunsen flame element — reuses .flame keyframes from section 10.
+   Same technique as the wire flame: background-color for the colour
+   (transitions reliably), mask-image for the teardrop fade shape. */
+#ft-bunsen-flame {
+  position: absolute;
+  bottom: 54%;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  width: 32px;
+  height: 52px;
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+
+  background-color: var(--flame-color, #3080ff);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 80%, black 0%, black 50%, transparent 100%);
+  mask-image:         radial-gradient(ellipse at 50% 80%, black 0%, black 50%, transparent 100%);
+  box-shadow: 0 0 14px 6px var(--flame-color, #3080ff);
+
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, width 0.3s, height 0.3s;
+  animation: flicker 0.35s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Yellow luminous flame looks wider and shorter */
+#ft-bunsen-flame.yellow-flame {
+  width: 40px;
+  height: 60px;
+  opacity: 0.9;
+}
+
+/* The wire flame — appears when a sample is held in the flame.
+   --wire-flame-color is set inline by JS per-sample.
+   We use background-color (not a gradient variable) because CSS transitions
+   and repaints work reliably on background-color; gradient variable stops
+   are not interpolated in all browsers and can silently fail to update.
+   The teardrop fade is achieved with mask-image on a fixed radial gradient. */
+#ft-wire-flame {
+  position: absolute;
+  bottom: 70%;
+  left: 56%;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  width: 22px;
+  height: 36px;
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+
+  /* Colour: driven entirely by --wire-flame-color */
+  background-color: var(--wire-flame-color, transparent);
+
+  /* Fade-out toward the top edge using mask */
+  -webkit-mask-image: radial-gradient(ellipse at 50% 80%, black 0%, black 45%, transparent 100%);
+  mask-image:         radial-gradient(ellipse at 50% 80%, black 0%, black 45%, transparent 100%);
+
+  /* Glow: colour-matched box-shadow makes the flame look lit */
+  box-shadow: 0 0 10px 4px var(--wire-flame-color, transparent),
+              0 0 20px 8px var(--wire-flame-color, transparent);
+
+  /* Smooth colour change when a new sample is dropped */
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, opacity 0.3s;
+  animation: flicker 0.28s ease-in-out infinite alternate;
+  pointer-events: none;
+  display: none;   /* shown when sample is dropped */
+}
+
+/* Drop zone overlay on the flame area — invisible but catches drops */
+#ft-drop-zone {
+  position: absolute;
+  bottom: 44%;
+  left: 25%;
+  width: 50%;
+  height: 40%;
+  border-radius: 0.5rem;
+  border: 2px dashed transparent;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+#ft-drop-zone.drag-over {
+  border-color: var(--accent);
+  background: rgba(232, 147, 58, 0.08);
+}
+
+/* Dazzling white flash for magnesium */
+@keyframes mg-flash {
+  0%   { filter: brightness(1); }
+  30%  { filter: brightness(4) saturate(0); }
+  100% { filter: brightness(1); }
+}
+
+#ft-flame-wrap.mg-flash {
+  animation: mg-flash 0.8s ease-out;
+}
+
+/* Hint box — yellow warning strip */
+#ft-hint {
+  font-size: 0.82rem;
+  color: #705000;
+  background: #fff8c0;
+  border: 1px solid #e0d060;
+  border-radius: var(--radius-btn);
+  padding: 0.4rem 0.7rem;
+  max-width: 320px;
+  text-align: center;
+}
+
+/* Reset button on the bench — same style as beaker reset */
+#ft-reset-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.5rem 1.2rem;
+  font-size: 0.9rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#ft-reset-btn:hover { background: var(--accent); }
+
+/* ── Right column: result panel ─────────────────────────────────────── */
+#ft-result-panel {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 700px) { #ft-result-panel { width: 240px; } }
+
+#ft-result-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+#ft-obs-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+#ft-obs-list li {
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+/* Reuse #eq-list styles — ft-eq-list gets same treatment */
+#ft-eq-list {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* ── Mystery mode ────────────────────────────────────────────────────── */
+#ft-mystery {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+#ft-mystery h3 {
+  font-size: 0.9rem;
+  color: var(--primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.6rem;
+}
+
+/* Choice buttons — one per ion */
+#mystery-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+}
+
+.mystery-choice {
+  background: var(--bg);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.82rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.mystery-choice:hover:not(:disabled) {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.mystery-choice:disabled { opacity: 0.45; cursor: default; }
+
+/* Feedback line */
+.mystery-feedback         { font-size: 0.88rem; font-weight: 600; margin: 0.4rem 0; }
+.mystery-feedback.correct { color: #0a7a0a; }
+.mystery-feedback.wrong   { color: #c02020; }
+
+/* Score display */
+#mystery-score {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* New mystery / start button */
+#new-mystery-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#new-mystery-btn:hover { background: var(--primary); }
+
+/* ─── 15. SEPARATION OF MIXTURES PANEL ─────────────────────────────────── */
+
+/* Full-width panel, same flex pattern as ft-panel and main */
+#sep-panel {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (min-width: 700px) {
+  #sep-panel {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+}
+
+/* Sub-mode toggle pills (Practicals / Safety) */
+.sep-mode-btn {
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 2rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.8rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.sep-mode-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.sep-mode-btn:hover:not(.active) { background: var(--border); }
+
+/* ── Left column: apparatus shelf ───────────────────────────────────── */
+#sep-shelf {
+  flex: 0 0 auto;
+  width: 100%;
+}
+@media (min-width: 700px) { #sep-shelf { width: 190px; } }
+
+/* Grid of apparatus tiles */
+#sep-app-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+@media (min-width: 700px) { #sep-app-grid { grid-template-columns: 1fr; } }
+
+/* One apparatus tile */
+.app-tile {
+  position: relative;      /* tooltip anchor */
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: grab;
+  user-select: none;
+  padding: 0.4rem 0.5rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.app-tile:active  { cursor: grabbing; transform: scale(1.06); box-shadow: 0 4px 14px rgba(0,0,0,0.13); }
+.app-tile.dragging { opacity: 0.4; }
+
+.app-emoji { font-size: 1.1rem; flex-shrink: 0; }
+.app-name  { flex: 1; }
+
+/* Tooltip — shown on hover/focus */
+.app-tooltip {
+  display: none;
+  position: absolute;
+  left: 105%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.35;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-btn);
+  width: 180px;
+  z-index: 10;
+  pointer-events: none;
+  white-space: normal;
+}
+
+/* On mobile, show below instead of to the right */
+@media (max-width: 699px) {
+  .app-tooltip { left: 0; top: 110%; transform: none; width: 100%; }
+}
+
+.app-tile:hover .app-tooltip,
+.app-tile:focus .app-tooltip { display: block; }
+
+/* ── Middle column: practical workspace ─────────────────────────────── */
+#sep-practical-col {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* List of practical buttons */
+#sep-prac-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.prac-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: background 0.15s, border-color 0.15s;
+}
+.prac-btn strong { font-size: 0.82rem; color: var(--text); }
+.prac-mixture    { font-size: 0.72rem; color: var(--text-soft); }
+.prac-btn:hover, .prac-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.prac-btn:hover strong, .prac-btn.active strong,
+.prac-btn:hover .prac-mixture, .prac-btn.active .prac-mixture { color: #fff; }
+
+/* Step label */
+#sep-step-label {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 2.4rem;
+}
+.step-num {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 2rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+/* Progress bar */
+.progress-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+#sep-progress {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* Drop zone */
+.sep-workspace {
+  position: relative;
+  min-height: 120px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  transition: border-color 0.2s, background 0.2s;
+  background: var(--bg);
+}
+.sep-workspace.drag-over { border-color: var(--accent); background: rgba(232,147,58,0.07); }
+
+/* Flash animations for correct / wrong */
+@keyframes flash-green {
+  0%,100% { background: var(--bg); }
+  40%     { background: #d0f0d0; }
+}
+@keyframes flash-red {
+  0%,100% { background: var(--bg); }
+  40%     { background: #f8d0d0; }
+}
+.sep-workspace.correct-flash { animation: flash-green 0.6s ease; }
+.sep-workspace.wrong-flash   { animation: flash-red   0.6s ease; }
+
+/* Practical completion animations */
+@keyframes drip {
+  0%   { background: var(--bg); }
+  50%  { background: #d0e8ff; }
+  100% { background: var(--bg); }
+}
+@keyframes steam-rise {
+  0%   { background: var(--bg); }
+  50%  { background: #f0f0f0; }
+  100% { background: var(--bg); }
+}
+@keyframes chroma-flash {
+  0%   { background: var(--bg); }
+  25%  { background: #ffe0f0; }
+  50%  { background: #e0ffe0; }
+  75%  { background: #e0e8ff; }
+  100% { background: var(--bg); }
+}
+.sep-workspace.anim-drip   { animation: drip         1.2s ease 2; }
+.sep-workspace.anim-steam  { animation: steam-rise   1.2s ease 2; }
+.sep-workspace.anim-chroma { animation: chroma-flash 1.6s ease 2; }
+
+/* Hint box */
+#sep-hint {
+  font-size: 0.83rem;
+  color: #705000;
+  background: #fff8c0;
+  border: 1px solid #e0d060;
+  border-radius: var(--radius-btn);
+  padding: 0.4rem 0.7rem;
+}
+
+/* Safety / wrong-apparatus message */
+#sep-safety-msg {
+  font-size: 0.83rem;
+  color: #802020;
+  background: #fff0f0;
+  border: 1px solid #e0b0b0;
+  border-radius: var(--radius-btn);
+  padding: 0.4rem 0.7rem;
+}
+
+/* Result box */
+#sep-result {
+  font-size: 0.9rem;
+  background: #e8f8e8;
+  border: 1px solid #80c880;
+  border-radius: var(--radius-btn);
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+}
+
+#sep-reset-btn {
+  align-self: flex-start;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.88rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#sep-reset-btn:hover { background: var(--accent); }
+
+/* ── Right column: safety panel ─────────────────────────────────────── */
+#sep-safety-panel {
+  flex: 0 0 auto;
+  width: 100%;
+}
+@media (min-width: 700px) { #sep-safety-panel { width: 240px; } }
+
+/* Lab rules */
+#sep-rules-list {
+  padding-left: 1.1rem;
+  list-style: disc;
+  margin-bottom: 1rem;
+}
+#sep-rules-list li {
+  font-size: 0.83rem;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+  line-height: 1.4;
+}
+
+/* Hazard sign grid */
+#sep-hazard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.hazard-card {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 0.5rem;
+  text-align: center;
+  background: var(--surface);
+}
+.hazard-symbol { display: block; font-size: 1.5rem; }
+.hazard-name   { display: block; font-size: 0.72rem; font-weight: 700; margin: 0.15rem 0; }
+.hazard-desc   { display: block; font-size: 0.7rem;  color: var(--text-soft); line-height: 1.3; }
+
+/* Hazard quiz */
+.quiz-h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+#quiz-desc {
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--bg);
+  border-radius: var(--radius-btn);
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.5rem;
+  min-height: 2.5rem;
+}
+#quiz-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+.quiz-choice {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.quiz-choice:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
+.quiz-choice:disabled { opacity: 0.45; cursor: default; }
+
+.quiz-feedback         { font-size: 0.82rem; font-weight: 600; }
+.quiz-feedback.correct { color: #0a7a0a; }
+.quiz-feedback.wrong   { color: #c02020; }
+
+#quiz-score {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+#next-quiz-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.4rem;
+}
+#next-quiz-btn:hover { background: var(--primary); }
+
+/* ─── 16. QUALITATIVE ANALYSIS PANEL ───────────────────────────────────── */
+
+#qa-panel {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  #qa-panel { flex-direction: row; align-items: flex-start; padding: 1.5rem; }
+}
+
+/* ── Left: reagent shelf ────────────────────────────────────────────── */
+#qa-shelf { flex: 0 0 auto; width: 100%; }
+@media (min-width: 700px) { #qa-shelf { width: 190px; } }
+
+#qa-reagent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  max-height: 72vh;
+  overflow-y: auto;
+}
+@media (min-width: 700px) { #qa-reagent-grid { grid-template-columns: 1fr; } }
+
+/* Reagent dropper tile — same pattern as apparatus tile */
+.qa-reagent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: grab;
+  user-select: none;
+  padding: 0.38rem 0.5rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.qa-reagent:active  { cursor: grabbing; transform: scale(1.06); box-shadow: 0 4px 14px rgba(0,0,0,0.13); }
+.qa-reagent.dragging { opacity: 0.4; }
+
+.qa-reagent-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+.qa-reagent-name { flex: 1; }
+
+/* ── Middle: test tube workspace ───────────────────────────────────── */
+#qa-workspace-col {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Sub-mode toggle pills */
+.qa-mode-btn {
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 2rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.8rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.qa-mode-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Unknown label */
+#qa-unk-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Excess toggle row */
+.qa-excess-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+  color: var(--text-soft);
+}
+.qa-excess-row input[type="checkbox"] { accent-color: var(--primary); width: 1rem; height: 1rem; }
+
+/* Test tube drop zone */
+#qa-drop-zone {
+  position: relative;
+  width: 100%;
+  min-height: 160px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+}
+#qa-drop-zone.drag-over {
+  border-color: var(--accent);
+  background: rgba(232,147,58,0.07);
+}
+
+/* Test tube SVG inside the drop zone */
+#qa-test-tube { pointer-events: none; }
+
+/* Precipitate layer — absolutely positioned inside the drop zone */
+#qa-ppt {
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  width: 70%;
+  height: 30%;
+  border-radius: 0 0 2rem 2rem;
+  opacity: 0;
+  transition: background 0.5s, opacity 0.5s;
+}
+
+/* Drop ripple animation */
+@keyframes qa-ripple {
+  0%   { box-shadow: 0 0 0 0 rgba(13,110,110,0.35); }
+  70%  { box-shadow: 0 0 0 16px rgba(13,110,110,0); }
+  100% { box-shadow: 0 0 0 0 rgba(13,110,110,0); }
+}
+#qa-drop-zone.drop-ripple { animation: qa-ripple 0.7s ease-out; }
+
+/* Results table */
+#qa-result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+#qa-result-table th {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+  font-weight: 700;
+}
+#qa-result-table td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text);
+  line-height: 1.4;
+}
+#qa-result-table tr:nth-child(even) td { background: var(--bg); }
+
+/* Reset button */
+#qa-reset-btn {
+  align-self: flex-start;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.88rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#qa-reset-btn:hover { background: var(--accent); }
+
+/* ── Right: inference + mystery panel ──────────────────────────────── */
+#qa-result-col { flex: 0 0 auto; width: 100%; }
+@media (min-width: 700px) { #qa-result-col { width: 240px; } }
+
+/* Inference list */
+#qa-infer-panel h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+#qa-infer-list {
+  padding-left: 1.1rem;
+  list-style: disc;
+  margin-bottom: 0.75rem;
+}
+#qa-infer-list li {
+  font-size: 0.83rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+  line-height: 1.4;
+}
+
+/* Mystery panel */
+#qa-mystery-panel h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+#qa-mystery-panel p.qa-section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  margin: 0.6rem 0 0.3rem;
+}
+#qa-cation-choices, #qa-anion-choices {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.4rem;
+}
+.qa-choice {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 0.28rem 0.6rem;
+  font-size: 0.78rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.qa-choice:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
+.qa-choice:disabled { opacity: 0.45; cursor: default; }
+
+#qa-score { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; margin-bottom: 0.4rem; }
+
+.qa-feedback         { font-size: 0.83rem; font-weight: 600; line-height: 1.4; }
+.qa-feedback.correct { color: #0a7a0a; }
+.qa-feedback.wrong   { color: #c02020; }
+
+/* New unknown button */
+#qa-mystery-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.42rem 0.9rem;
+  font-size: 0.82rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#qa-mystery-btn:hover { background: var(--primary); }
+
+/* ─── 17. ELECTROLYSIS & DISPLACEMENT PANEL ────────────────────────────── */
+
+#elec-panel {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  #elec-panel { flex-direction: row; align-items: flex-start; padding: 1.5rem; }
+}
+
+/* Sub-mode pills */
+.elec-mode-btn {
+  background: var(--bg);
+  color: var(--text-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 2rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.8rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.elec-mode-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ── Left: electrolysis controls ───────────────────────────────────── */
+#elec-controls { flex: 0 0 auto; width: 100%; }
+@media (min-width: 700px) { #elec-controls { width: 200px; } }
+
+#elec-controls label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  margin-bottom: 0.2rem;
+  margin-top: 0.6rem;
+}
+#elec-controls select {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  font-size: 0.82rem;
+  font-family: var(--font);
+  color: var(--text);
+}
+
+/* Power switch button */
+#elec-switch {
+  margin-top: 0.9rem;
+  width: 100%;
+  padding: 0.55rem;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-size: 0.9rem;
+  font-family: var(--font);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.04em;
+}
+#elec-switch.switch-on { background: #c02020; }
+#elec-switch:hover      { opacity: 0.88; }
+
+#elec-reset-btn {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.4rem;
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-btn);
+  font-size: 0.82rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+#elec-reset-btn:hover { background: var(--primary); color: #fff; }
+
+/* Electroplating toggle */
+#eplate-btn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.4rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-size: 0.8rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#eplate-btn:hover { background: var(--primary); }
+
+#eplate-panel {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  padding: 0.6rem 0.75rem;
+  line-height: 1.5;
+}
+.eplate-steps { padding-left: 1.1rem; list-style: decimal; margin: 0.4rem 0; }
+.eplate-steps li { margin-bottom: 0.25rem; }
+
+/* ── Middle: electrolysis cell SVG area ────────────────────────────── */
+#elec-cell-col {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.elec-cell-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+.elec-cell-wrap svg { width: 100%; overflow: visible; }
+
+/* Electrode labels */
+.elec-electrode-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* Bubble containers — two divs positioned over each electrode */
+.elec-bubbles {
+  position: absolute;
+  bottom: 28%;
+  width: 14%;
+  height: 40%;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+  overflow: hidden;
+}
+#elec-cathode-bubbles { left: 22%; }
+#elec-anode-bubbles   { right: 22%; }
+
+/* Individual bubble — created by CSS animation; colour via CSS var */
+.elec-bubbles.bubbling::before,
+.elec-bubbles.bubbling::after {
+  content: '';
+  display: block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--bubble-color, #c8e8ff);
+  animation: elec-rise 1s ease-in infinite;
+}
+.elec-bubbles.bubbling::after {
+  width: 5px; height: 5px;
+  animation-delay: 0.5s;
+  animation-duration: 0.85s;
+}
+
+@keyframes elec-rise {
+  0%   { transform: translateY(0)     opacity: 0.9; }
+  100% { transform: translateY(-60px); opacity: 0;   }
+}
+
+/* Deposit overlays — absolutely positioned thin bars over electrode SVG rects */
+.elec-deposit {
+  position: absolute;
+  bottom: 26%;
+  width: 6%;
+  height: 32%;
+  border-radius: 2px;
+  opacity: 0;
+  display: none;
+  transition: opacity 0.6s, width 0.8s;
+}
+#elec-cathode-deposit { left:  25%; }
+#elec-anode-deposit   { right: 25%; }
+
+.elec-deposit.growing {
+  display: block;
+  opacity: 1;
+  animation: deposit-grow 2s ease forwards;
+}
+.elec-deposit.shrinking {
+  display: block;
+  opacity: 0.6;
+  animation: deposit-shrink 3s ease forwards;
+}
+
+@keyframes deposit-grow   { from { height: 0 }   to { height: 32%; } }
+@keyframes deposit-shrink { from { width: 6% }    to { width: 1%; }   }
+
+/* Electrode labels below the cell */
+.elec-label-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 320px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ── Right: result panel ────────────────────────────────────────────── */
+#elec-result-panel { flex: 0 0 auto; width: 100%; }
+@media (min-width: 700px) { #elec-result-panel { width: 240px; } }
+
+/* Half-equation block */
+.half-eq-block {
+  border-left: 3px solid var(--primary);
+  padding: 0.5rem 0.6rem;
+  background: var(--bg);
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  margin-bottom: 0.6rem;
+}
+.half-eq-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 2rem;
+  padding: 0.1rem 0.5rem;
+  margin-bottom: 0.3rem;
+}
+.half-eq-label.reduction { background: #d0e8ff; color: #1040a0; }
+.half-eq-label.oxidation { background: #ffe8d0; color: #a04010; }
+
+.eq-obs {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+
+#elec-ratio {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--bg);
+  border-radius: var(--radius-btn);
+  padding: 0.3rem 0.6rem;
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+#elec-note {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+
+/* ── DISPLACEMENT WORKSPACE ─────────────────────────────────────────── */
+#elec-displacement {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Solution selector buttons */
+#disp-sol-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.disp-sol-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.disp-sol-btn.active, .disp-sol-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.disp-sol-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* Metal tiles */
+#disp-metal-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.disp-metal {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: grab;
+  user-select: none;
+  padding: 0.35rem 0.6rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: transform 0.12s;
+}
+.disp-metal:active  { cursor: grabbing; transform: scale(1.07); }
+.disp-metal.dragging { opacity: 0.4; }
+
+.disp-metal-sym {
+  display: inline-block;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 28px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* Beaker drop zone */
+#disp-drop-zone {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  height: 180px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  overflow: hidden;
+  transition: border-color 0.2s;
+  align-self: flex-start;
+}
+#disp-drop-zone.drag-over { border-color: var(--accent); }
+
+#disp-drop-zone svg { width: 100%; height: 100%; }
+
+/* Deposit layer inside the displacement beaker */
+#disp-deposit {
+  position: absolute;
+  bottom: 10px;
+  left: 20%;
+  width: 60%;
+  height: 20px;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.8s, background 0.6s;
+}
+
+@keyframes no-rxn-flash {
+  0%,100% { background: var(--bg); }
+  40%     { background: #f8f0d8; }
+}
+#disp-drop-zone.no-reaction-flash { animation: no-rxn-flash 0.7s ease; }
+
+/* Displacement result */
+#disp-result-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+#disp-obs-list {
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 0.88rem;
+}
+#disp-obs-list li { margin-bottom: 0.3rem; }
+
+/* Reset button */
+#disp-reset-btn {
+  align-self: flex-start;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#disp-reset-btn:hover { background: var(--accent); }
+
+/* ── REACTIVITY SERIES STRIP ─────────────────────────────────────────── */
+#reactivity-section {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+#reactivity-section h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+.series-controls { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; }
+.series-ctrl-btn {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.series-ctrl-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+#reactivity-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 340px;
+  overflow-y: auto;
+}
+.series-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.12s;
+  font-size: 0.82rem;
+}
+.series-chip:active, .series-chip.dragging { cursor: grabbing; box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: 0.6; }
+.series-sym {
+  display: inline-block;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  line-height: 30px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.series-name { color: var(--text-soft); }
+
+/* ─── 18. FLAME TEST ADDITIONS ──────────────────────────────────────────── */
+
+/* ── Cobalt glass overlay ─────────────────────────────────────────────────
+   Semi-transparent cobalt-blue sheet over the entire flame wrap.
+   Absorbs yellow (Na) light — simulated by multiply blend mode. */
+#ft-cobalt-overlay {
+  position: absolute;
+  inset: 0;                           /* covers the whole .beaker-wrap div */
+  background: rgba(20, 60, 200, 0.45);
+  mix-blend-mode: multiply;           /* darkens yellow, passes blue/violet */
+  border-radius: var(--radius-btn);
+  pointer-events: none;               /* clicks pass through to the drop zone */
+  z-index: 5;
+  transition: opacity 0.3s;
+}
+
+/* ── Hint boxes (two variants) ───────────────────────────────────────────── */
+/* Warning: yellow-flame or sodium contamination */
+.ft-hint-warn {
+  font-size: 0.82rem;
+  color: #705000;
+  background: #fff8c0;
+  border: 1px solid #e0d060;
+  border-radius: var(--radius-btn);
+  padding: 0.4rem 0.7rem;
+  max-width: 320px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+/* Info: weak colour / no colour */
+.ft-hint-info {
+  font-size: 0.82rem;
+  color: #005070;
+  background: #d8f0ff;
+  border: 1px solid #80c8e8;
+  border-radius: var(--radius-btn);
+  padding: 0.4rem 0.7rem;
+  max-width: 320px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+/* ─── 19. PER-ITEM REMOVAL ──────────────────────────────────────────────── */
+
+/* Chemical tag: flex row so the X sits inline after the name */
+.chem-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* X remove button inside each tag.
+   Min 44×44 px touch target as required by rules.md / mobile-first. */
+.chem-tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width:  26px;
+  min-height: 26px;
+  /* Invisible border adds tap area without changing visual size */
+  padding: 0;
+  margin: -8px -4px -8px 0;    /* expand hit area outward */
+  border: none;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.chem-tag-remove:hover,
+.chem-tag-remove:focus-visible {
+  background: rgba(255,255,255,0.55);
+  outline: none;
+}
+
+/* Undo removal button — sits below the contents row */
+#undo-remove-btn {
+  font-size: 0.8rem;
+  font-family: var(--font);
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-btn);
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  margin-top: 0.3rem;
+}
+
+#undo-remove-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}

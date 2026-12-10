@@ -1,0 +1,290 @@
+/* css/mascot.css — Prof. NEXORA mascot + guided tour
+   All animation is CSS-only. JS only toggles classes and data attributes. */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MASCOT CONTAINER — fixed bottom-right corner
+══════════════════════════════════════════════════════════════════════════ */
+#prof-nexora {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  pointer-events: none; /* children handle their own events */
+}
+
+/* The SVG figure itself */
+#prof-nexora .mascot-svg {
+  width: 90px;
+  height: 110px;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.18));
+  transform-origin: bottom center;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   IDLE ANIMATION — gentle bounce
+══════════════════════════════════════════════════════════════════════════ */
+@keyframes prof-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+#prof-nexora .mascot-svg {
+  animation: prof-bounce 2.4s ease-in-out infinite;
+}
+
+/* Pause bounce during other states */
+#prof-nexora.state-wave   .mascot-svg,
+#prof-nexora.state-surprised .mascot-svg,
+#prof-nexora.state-thumbsup  .mascot-svg {
+  animation: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BLINK — eyelid overlay animates opacity on the eye whites
+   Triggered automatically via animation-delay stagger
+══════════════════════════════════════════════════════════════════════════ */
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.08); }
+}
+
+.prof-eye-left,
+.prof-eye-right {
+  transform-origin: center center;
+  animation: blink 4s ease-in-out infinite;
+}
+
+.prof-eye-right {
+  animation-delay: 0.06s; /* tiny offset so both eyes don't blink perfectly together */
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WAVE — right arm raises and waves
+══════════════════════════════════════════════════════════════════════════ */
+@keyframes wave-arm {
+  0%        { transform: rotate(0deg); }
+  15%       { transform: rotate(-40deg); }
+  30%       { transform: rotate(-10deg); }
+  45%       { transform: rotate(-40deg); }
+  60%       { transform: rotate(-10deg); }
+  75%       { transform: rotate(-40deg); }
+  100%      { transform: rotate(0deg); }
+}
+
+.prof-arm-right {
+  transform-origin: 68px 58px; /* shoulder pivot */
+}
+
+#prof-nexora.state-wave .prof-arm-right {
+  animation: wave-arm 1.2s ease-in-out forwards;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SURPRISED — eyebrows shoot up, mouth opens
+══════════════════════════════════════════════════════════════════════════ */
+@keyframes eyebrow-up {
+  0%, 100% { transform: translateY(0); }
+  30%, 70% { transform: translateY(-4px); }
+}
+
+.prof-brow-left,
+.prof-brow-right {
+  transform-origin: center center;
+}
+
+#prof-nexora.state-surprised .prof-brow-left,
+#prof-nexora.state-surprised .prof-brow-right {
+  animation: eyebrow-up 0.6s ease-in-out forwards;
+}
+
+/* Mouth opens on surprised */
+.prof-mouth-normal { display: block; }
+.prof-mouth-open   { display: none; }
+
+#prof-nexora.state-surprised .prof-mouth-normal { display: none; }
+#prof-nexora.state-surprised .prof-mouth-open   { display: block; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THUMBS-UP — left arm raises with flask swapped for thumb
+══════════════════════════════════════════════════════════════════════════ */
+@keyframes thumb-up {
+  0%   { transform: rotate(0deg) translateY(0); }
+  30%  { transform: rotate(-25deg) translateY(-6px); }
+  60%  { transform: rotate(-25deg) translateY(-6px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+.prof-arm-left {
+  transform-origin: 22px 58px; /* left shoulder pivot */
+}
+
+#prof-nexora.state-thumbsup .prof-arm-left {
+  animation: thumb-up 1s ease-in-out forwards;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SPEECH BUBBLE
+══════════════════════════════════════════════════════════════════════════ */
+.mascot-bubble {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 1rem;
+  padding: 0.65rem 0.9rem;
+  max-width: 220px;
+  font-size: 0.82rem;
+  font-family: var(--font);
+  color: var(--text);
+  line-height: 1.4;
+  pointer-events: auto;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+
+  /* slide in from below */
+  animation: bubble-in 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+/* Tail pointing right-down toward the mascot */
+.mascot-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: 22px;
+  width: 0; height: 0;
+  border-left:  10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top:   10px solid var(--primary);
+}
+
+.mascot-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  right: 23px;
+  width: 0; height: 0;
+  border-left:  9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top:   9px solid var(--surface);
+  z-index: 1;
+}
+
+.mascot-bubble p {
+  margin: 0 0 0.4rem;
+}
+
+.mascot-bubble .bubble-name {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+/* Tour action buttons inside the bubble */
+.bubble-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  justify-content: flex-end;
+}
+
+.bubble-btn {
+  font-size: 0.75rem;
+  font-family: var(--font);
+  font-weight: 600;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-btn);
+  padding: 0.22rem 0.6rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bubble-btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.bubble-btn-primary:hover { background: var(--primary-dark); }
+
+.bubble-btn-skip {
+  background: transparent;
+  color: var(--text-soft);
+  border-color: var(--border);
+}
+
+.bubble-btn-skip:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TOUR SPOTLIGHT — dim overlay + highlight ring around target
+══════════════════════════════════════════════════════════════════════════ */
+#tour-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.38);
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#tour-overlay.visible { opacity: 1; }
+
+/* The cut-out that shows through the dimming — box-shadow trick */
+#tour-spotlight {
+  position: fixed;
+  border-radius: 0.6rem;
+  box-shadow: 0 0 0 9999px rgba(0,0,0,0.38), 0 0 0 3px var(--accent);
+  z-index: 910;
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   "NEED HELP?" REPLAY BUTTON
+══════════════════════════════════════════════════════════════════════════ */
+#prof-help-btn {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 7.5rem;   /* sits left of the mascot */
+  z-index: 999;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  transition: background 0.2s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+#prof-help-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  #prof-nexora .mascot-svg { width: 72px; height: 88px; }
+  .mascot-bubble { max-width: 185px; font-size: 0.78rem; }
+  #prof-help-btn { right: 6rem; font-size: 0.72rem; }
+}

@@ -1,0 +1,28 @@
+/* Nexora Free Bench — all rules scoped to #nxb */
+
+#nxb{width:100%;max-width:1200px;margin:0 auto;padding:16px;box-sizing:border-box}
+#nxb h1{margin:0 0 4px;font-size:1.5rem;color:#0d6e6e}
+#nxb .sub{margin:0 0 12px;color:#5a5a5a}
+#nxb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#nxb-tabs button{font:inherit;padding:8px 14px;border-radius:999px;border:1px solid #cfcabd;background:#fff;cursor:pointer}
+#nxb-tabs button.on{background:#0d6e6e;color:#fff;border-color:#0d6e6e}
+.nxb-main{display:grid;grid-template-columns:190px 1fr 270px;gap:16px;align-items:start}
+#nxb-tray{display:flex;flex-direction:column;gap:5px;max-height:480px;overflow:auto}
+.nxb-card{font:inherit;font-size:.9rem;text-align:left;padding:0 12px;height:36px;flex:none;border-radius:8px;border:1px solid #ddd9d0;background:#fff;cursor:grab;touch-action:none}
+.nxb-bench{background:#fff;border:1px solid #ddd9d0;border-radius:12px;overflow:hidden}
+#nxb-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.nxb-p{cursor:grab}
+.gl{fill:rgba(180,215,225,.25);stroke:#6fa0ad;stroke-width:2}
+.nxb-puff{animation:nxbRise 1.5s ease-out forwards}
+@keyframes nxbRise{from{opacity:.8;transform:translateY(0)}to{opacity:0;transform:translateY(-55px)}}
+.nxb-drop{animation:nxbDrop .55s ease-in forwards}
+@keyframes nxbDrop{to{transform:translateY(var(--d))}}
+.nxb-side{display:flex;flex-direction:column;gap:12px}
+.nxb-prof{display:flex;gap:10px;align-items:flex-end}
+#nxb-say{flex:1;background:#fff;border:1px solid #ddd9d0;border-radius:12px;padding:10px 12px;font-size:.92rem;line-height:1.4;min-height:60px}
+.nxb-box{background:#fff;border:1px solid #ddd9d0;border-radius:12px;padding:12px;font-size:1.1rem;color:#0d6e6e;min-height:24px}
+#nxb button.act{font:inherit;padding:12px;border-radius:10px;border:0;background:#0d6e6e;color:#fff;cursor:pointer;width:100%}
+#nxb button.act:disabled{opacity:.5}
+#nxb .row{display:flex;gap:8px}
+#nxb .row button{font:inherit;flex:1;padding:10px;border-radius:10px;border:1px solid #0d6e6e;background:#fff;color:#0d6e6e;cursor:pointer}
+@media (max-width:860px){.nxb-main{grid-template-columns:1fr}#nxb-tray{flex-direction:row;max-height:none;overflow-x:auto}.nxb-card{white-space:nowrap}}
