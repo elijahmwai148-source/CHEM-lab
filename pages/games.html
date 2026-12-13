@@ -1,0 +1,89 @@
+<!-- Games section - Quiz, Daily Challenge, Badges, Leaderboard -->
+<div id="games-panel" class="lab-panel">
+
+  <!-- Header with Professor Nexora -->
+  <div class="games-header">
+    <div class="games-mascot">
+      <svg width="80" height="80" viewBox="0 0 100 130" role="img" aria-label="Professor Nexora">
+        <rect x="14" y="78" width="72" height="52" rx="16" fill="#eef1fb" stroke="#c9d0ea" stroke-width="2"/>
+        <path d="M44 78 L50 100 L56 78Z" fill="#0d6e6e"/>
+        <rect x="56" y="98" width="24" height="9" rx="2" fill="#0d6e6e"/>
+        <path d="M30 40 Q30 14 50 14 Q70 14 70 40Z" fill="#4a2f1d"/>
+        <circle cx="31" cy="20" r="6" fill="#4a2f1d"/>
+        <circle cx="69" cy="20" r="6" fill="#4a2f1d"/>
+        <ellipse cx="50" cy="44" rx="21" ry="24" fill="#f2c9a0"/>
+        <path d="M29 42 Q29 74 50 76 Q71 74 71 42 Q64 56 50 56 Q36 56 29 42Z" fill="#7a4a2a"/>
+        <g fill="#fff" stroke="#222" stroke-width="2">
+          <circle cx="40" cy="40" r="8"/>
+          <circle cx="60" cy="40" r="8"/>
+        </g>
+        <circle cx="40" cy="40" r="2.5" fill="#222"/>
+        <circle cx="60" cy="40" r="2.5" fill="#222"/>
+      </svg>
+    </div>
+
+    <div class="games-welcome">
+      <h1>Quiz Challenge</h1>
+      <p>Test your chemistry knowledge and earn badges!</p>
+    </div>
+  </div>
+
+  <!-- Error display -->
+  <div id="games-error" class="auth-error"></div>
+
+  <!-- Profile Panel -->
+  <div class="profile-panel">
+    
+    <!-- Rank Display -->
+    <div id="profile-rank">
+      <!-- Filled by JavaScript -->
+    </div>
+
+    <!-- XP Progress Section -->
+    <div class="xp-section">
+      <h3>XP Progress</h3>
+      <div class="xp-bar-container">
+        <div id="xp-bar"></div>
+      </div>
+      <div id="xp-text"></div>
+      <div id="total-xp"></div>
+    </div>
+
+    <!-- Badges Section -->
+    <div class="badges-section">
+      <h3>Badges (<span id="badge-count">0</span>)</h3>
+      <div id="badges-grid">
+        <!-- Filled by JavaScript -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Game Buttons -->
+  <div class="games-buttons">
+    <button class="game-btn" id="start-quiz-btn">
+      <div class="game-btn-icon">❓</div>
+      <div class="game-btn-text">Quiz</div>
+    </button>
+    <button class="game-btn" id="start-daily-btn">
+      <div class="game-btn-icon">📅</div>
+      <div class="game-btn-text">Daily Challenge</div>
+    </button>
+  </div>
+
+  <!-- Quiz Container -->
+  <div id="quiz-container">
+    <p style="color: var(--text-soft); text-align: center; padding: 2rem;">
+      Select a quiz to begin
+    </p>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="leaderboard-panel">
+    <h2>🏆 Leaderboard</h2>
+    <div id="leaderboard-list">
+      <!-- Filled by JavaScript -->
+    </div>
+  </div>
+
+</div>

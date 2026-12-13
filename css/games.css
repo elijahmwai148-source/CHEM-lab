@@ -1,0 +1,602 @@
+/* css/games.css — Games section (quiz, daily challenge, badges, leaderboard)
+   Mobile-first, tap-friendly design matching NEXORA style system */
+
+:root {
+  --primary: #0d6e6e;
+  --primary-dark: #095555;
+  --accent: #e8933a;
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --text-soft: #5a5a5a;
+  --border: #ddd9d0;
+  --radius-card: 0.75rem;
+  --radius-btn: 0.5rem;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --font: 'Segoe UI', Arial, sans-serif;
+  --success: #4CAF50;
+  --danger: #f44336;
+}
+
+/* ─── GAMES CONTAINER ─────────────────────────────────────────────────────── */
+#games-panel {
+  display: none;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+@media (min-width: 768px) {
+  #games-panel {
+    padding: 2rem;
+  }
+}
+
+/* ─── HEADER WITH PROFESSOR NEXORA ────────────────────────────────────────── */
+.games-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.games-mascot {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+}
+
+.games-mascot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.games-welcome {
+  flex: 1;
+}
+
+.games-welcome h1 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin: 0 0 0.25rem 0;
+  font-weight: 700;
+}
+
+.games-welcome p {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+  margin: 0;
+}
+
+/* ─── PROFILE PANEL ───────────────────────────────────────────────────────── */
+.profile-panel {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+#profile-rank {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.rank-badge {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.rank-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rank-desc {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+/* XP Progress bar */
+.xp-section {
+  margin: 1.5rem 0;
+}
+
+.xp-section h3 {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+
+.xp-bar-container {
+  background: var(--bg);
+  border-radius: 2rem;
+  height: 24px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+#xp-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  transition: width 0.6s ease;
+  border-radius: 2rem;
+}
+
+#xp-text {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+#total-xp {
+  font-size: 0.95rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Badges section */
+.badges-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.badges-section h3 {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin: 0 0 1rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+
+#badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 0.75rem;
+}
+
+.badge-item {
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  color: white;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.badge-icon {
+  font-size: 1.5rem;
+}
+
+.badge-name {
+  font-size: 0.65rem;
+}
+
+.no-badges {
+  grid-column: 1 / -1;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+  font-style: italic;
+}
+
+/* ─── GAMES BUTTONS ───────────────────────────────────────────────────────── */
+.games-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 480px) {
+  .games-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.game-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-card);
+  padding: 1.5rem 1rem;
+  font-size: 1rem;
+  font-family: var(--font);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  touch-action: manipulation;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.game-btn:active,
+.game-btn:focus {
+  background: var(--primary-dark);
+  transform: scale(0.98);
+}
+
+.game-btn:disabled {
+  background: var(--border);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.game-btn-icon {
+  font-size: 1.75rem;
+}
+
+.game-btn-text {
+  font-size: 0.9rem;
+}
+
+/* ─── QUIZ CONTAINER ──────────────────────────────────────────────────────── */
+#quiz-container {
+  min-height: 400px;
+}
+
+.quiz-panel {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.quiz-difficulty {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.daily-badge {
+  background: #FF9800;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.quiz-question {
+  margin-bottom: 1.5rem;
+}
+
+.quiz-question h3 {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ─── QUIZ OPTIONS ────────────────────────────────────────────────────────── */
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-option {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 1rem;
+  font-size: 0.95rem;
+  font-family: var(--font);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  touch-action: manipulation;
+}
+
+.quiz-option:active,
+.quiz-option:focus {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+.quiz-option.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+.quiz-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.option-label {
+  flex: 1;
+}
+
+/* ─── QUIZ RESULT ─────────────────────────────────────────────────────────── */
+.quiz-result {
+  border-radius: var(--radius-card);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quiz-result.correct {
+  background: rgba(76, 175, 80, 0.1);
+  border-left: 4px solid var(--success);
+}
+
+.quiz-result.incorrect {
+  background: rgba(244, 67, 54, 0.1);
+  border-left: 4px solid var(--danger);
+}
+
+.quiz-result.error {
+  background: rgba(244, 67, 54, 0.1);
+  border-left: 4px solid var(--danger);
+}
+
+.result-header {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.result-xp {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.bonus-xp {
+  font-size: 0.95rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.new-badges {
+  font-size: 0.9rem;
+  margin: 0.75rem 0;
+  font-weight: 600;
+}
+
+.result-rank {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin-top: 0.75rem;
+}
+
+.error-message {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ─── QUIZ BUTTONS ────────────────────────────────────────────────────────── */
+.quiz-btn {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  min-height: 48px;
+  font-size: 0.95rem;
+  font-family: var(--font);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: background 0.2s;
+  touch-action: manipulation;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.quiz-btn.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.quiz-btn.primary:active,
+.quiz-btn.primary:focus {
+  background: var(--primary-dark);
+}
+
+.quiz-btn.primary:disabled {
+  background: var(--border);
+  color: var(--text-soft);
+  cursor: not-allowed;
+}
+
+.quiz-btn.secondary {
+  background: var(--accent);
+  color: white;
+}
+
+.quiz-btn.secondary:active,
+.quiz-btn.secondary:focus {
+  background: #d6752a;
+}
+
+/* ─── LEADERBOARD ─────────────────────────────────────────────────────────── */
+.leaderboard-panel {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.leaderboard-panel h2 {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin: 0 0 1rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+#leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.leaderboard-entry {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border-radius: var(--radius-btn);
+  font-size: 0.9rem;
+}
+
+.entry-position {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.entry-rank {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.entry-xp {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.entry-badges {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+/* ─── ERROR DISPLAY ───────────────────────────────────────────────────────── */
+#games-error {
+  display: none;
+  background: rgba(244, 67, 54, 0.1);
+  border-left: 4px solid var(--danger);
+  color: var(--danger);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* ─── MOBILE ADJUSTMENTS ──────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .games-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .games-mascot {
+    width: 60px;
+    height: 60px;
+  }
+
+  .quiz-btn {
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .quiz-option {
+    padding: 0.85rem 0.75rem;
+  }
+}
+
+/* ─── ANIMATIONS ──────────────────────────────────────────────────────────── */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.game-btn:active {
+  animation: pulse 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.quiz-panel {
+  animation: fadeIn 0.3s ease;
+}
+
+/* ─── PRINT STYLES ────────────────────────────────────────────────────────── */
+@media print {
+  #games-panel {
+    display: none;
+  }
+}
