@@ -585,3 +585,15 @@ reactionName.style.display = 'none';
 obsListEl.style.display    = 'none';
 document.getElementById('eq-list').style.display = 'none';
 renderShelf(); // build the first tab (Metals) on load
+
+// ═══════════════════════════════════════════════════════════════════════════
+// EXPOSE TO GLOBAL (for mobile.js integration)
+// ═══════════════════════════════════════════════════════════════════════════
+window.beakerContents   = beakerContents;
+window.addChemical      = addChemical;
+window.renderContents   = renderContents;
+window.evaluateBeaker   = evaluateBeaker;
+window.removeChemical   = removeChemical;
+window.resetBtn         = resetBtn;
+window.resetBeaker      = resetBeaker;
+
