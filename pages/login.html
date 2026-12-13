@@ -1,0 +1,239 @@
+<!-- Login Page for NEXORA -->
+<div id="auth-container" class="auth-page" style="display:none">
+  
+  <!-- Background gradient -->
+  <div class="auth-bg"></div>
+
+  <!-- Main container -->
+  <div class="auth-wrapper">
+    
+    <!-- Welcome section with Professor Nexora -->
+    <div class="auth-welcome">
+      <div class="auth-mascot">
+        <svg width="120" height="120" viewBox="0 0 100 130" role="img" aria-label="Professor Nexora">
+          <rect x="14" y="78" width="72" height="52" rx="16" fill="#eef1fb" stroke="#c9d0ea" stroke-width="2"/>
+          <path d="M44 78 L50 100 L56 78Z" fill="#0d6e6e"/>
+          <rect x="56" y="98" width="24" height="9" rx="2" fill="#0d6e6e"/>
+          <path d="M30 40 Q30 14 50 14 Q70 14 70 40Z" fill="#4a2f1d"/>
+          <circle cx="31" cy="20" r="6" fill="#4a2f1d"/>
+          <circle cx="69" cy="20" r="6" fill="#4a2f1d"/>
+          <ellipse cx="50" cy="44" rx="21" ry="24" fill="#f2c9a0"/>
+          <path d="M29 42 Q29 74 50 76 Q71 74 71 42 Q64 56 50 56 Q36 56 29 42Z" fill="#7a4a2a"/>
+          <g fill="#fff" stroke="#222" stroke-width="2">
+            <circle cx="40" cy="40" r="8"/>
+            <circle cx="60" cy="40" r="8"/>
+          </g>
+          <circle cx="40" cy="40" r="2.5" fill="#222"/>
+          <circle cx="60" cy="40" r="2.5" fill="#222"/>
+        </svg>
+      </div>
+
+      <h1>Welcome to NEXORA</h1>
+      <p>Virtual Chemistry Lab</p>
+      <div class="auth-greeting" id="auth-greeting">
+        Sign in to explore reactions, run experiments, and learn chemistry.
+      </div>
+    </div>
+
+    <!-- Auth form -->
+    <div class="auth-form-wrapper">
+      
+      <!-- Login form -->
+      <form id="login-form" class="auth-form active">
+        <h2>Sign In</h2>
+
+        <!-- Error message -->
+        <div id="login-error" class="auth-error" style="display:none;"></div>
+
+        <!-- Email field -->
+        <div class="auth-field">
+          <label for="login-email">Email</label>
+          <input 
+            type="email" 
+            id="login-email" 
+            placeholder="your@email.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <!-- Password field -->
+        <div class="auth-field">
+          <label for="login-password">Password</label>
+          <input 
+            type="password" 
+            id="login-password" 
+            placeholder="••••••••"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <!-- Remember me checkbox -->
+        <div class="auth-checkbox">
+          <input 
+            type="checkbox" 
+            id="remember-me" 
+            checked
+          />
+          <label for="remember-me">Keep me signed in</label>
+        </div>
+
+        <!-- Sign in button -->
+        <button type="submit" class="auth-btn primary" id="login-btn">
+          Sign In
+        </button>
+
+        <!-- Forgot password link -->
+        <button type="button" class="auth-link" id="forgot-password-btn">
+          Forgot password?
+        </button>
+
+        <!-- Sign up link -->
+        <div class="auth-footer">
+          Don't have an account?
+          <button type="button" class="auth-link" id="show-signup-btn">
+            Sign up
+          </button>
+        </div>
+      </form>
+
+      <!-- Signup form (hidden by default) -->
+      <form id="signup-form" class="auth-form">
+        <h2>Create Account</h2>
+
+        <!-- Error message -->
+        <div id="signup-error" class="auth-error" style="display:none;"></div>
+
+        <!-- Email field -->
+        <div class="auth-field">
+          <label for="signup-email">Email</label>
+          <input 
+            type="email" 
+            id="signup-email" 
+            placeholder="your@email.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <!-- Password field -->
+        <div class="auth-field">
+          <label for="signup-password">Password</label>
+          <input 
+            type="password" 
+            id="signup-password" 
+            placeholder="••••••••"
+            required
+            autocomplete="new-password"
+          />
+          <small class="password-hint">
+            At least 8 characters with uppercase, lowercase, number, and special character
+          </small>
+        </div>
+
+        <!-- Confirm password field -->
+        <div class="auth-field">
+          <label for="signup-confirm">Confirm Password</label>
+          <input 
+            type="password" 
+            id="signup-confirm" 
+            placeholder="••••••••"
+            required
+            autocomplete="new-password"
+          />
+        </div>
+
+        <!-- Terms checkbox -->
+        <div class="auth-checkbox">
+          <input 
+            type="checkbox" 
+            id="terms-accept" 
+            required
+          />
+          <label for="terms-accept">
+            I agree to the terms of service and privacy policy
+          </label>
+        </div>
+
+        <!-- Sign up button -->
+        <button type="submit" class="auth-btn primary" id="signup-btn">
+          Create Account
+        </button>
+
+        <!-- Sign in link -->
+        <div class="auth-footer">
+          Already have an account?
+          <button type="button" class="auth-link" id="show-login-btn">
+            Sign in
+          </button>
+        </div>
+      </form>
+
+      <!-- Password reset form (hidden by default) -->
+      <form id="reset-form" class="auth-form">
+        <h2>Reset Password</h2>
+
+        <!-- Error message -->
+        <div id="reset-error" class="auth-error" style="display:none;"></div>
+
+        <!-- Success message -->
+        <div id="reset-success" class="auth-success" style="display:none;">
+          Check your email for a password reset link.
+        </div>
+
+        <!-- Email field -->
+        <div class="auth-field">
+          <label for="reset-email">Email</label>
+          <input 
+            type="email" 
+            id="reset-email" 
+            placeholder="your@email.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <!-- Submit button -->
+        <button type="submit" class="auth-btn primary" id="reset-btn">
+          Send Reset Link
+        </button>
+
+        <!-- Back to login link -->
+        <div class="auth-footer">
+          <button type="button" class="auth-link" id="back-to-login-btn">
+            Back to sign in
+          </button>
+        </div>
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Character selection page (shown after signup) -->
+<div id="character-select-container" style="display:none">
+  <div class="char-wrapper">
+    
+    <div class="char-header">
+      <h1>Pick Your Character</h1>
+      <p>Choose an avatar for your chemistry adventure</p>
+    </div>
+
+    <!-- Error message -->
+    <div id="char-error" class="auth-error" style="display:none;"></div>
+
+    <!-- Avatar grid -->
+    <div class="avatar-grid" id="avatar-grid">
+      <!-- Filled by JavaScript -->
+    </div>
+
+    <!-- Continue button -->
+    <button id="char-continue-btn" class="auth-btn primary" disabled>
+      Continue to Lab
+    </button>
+
+  </div>
+</div>
